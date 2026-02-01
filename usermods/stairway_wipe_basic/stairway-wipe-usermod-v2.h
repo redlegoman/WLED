@@ -112,7 +112,7 @@ void setup() {
     #ifdef STAIRCASE_WIPE_OFF
     strip.setTransition(0); //turn off immediately after wipe completed
     #else
-    strip.setTransition(4000); //fade out slowly
+    strip.setTransition(1000); //fade out slowly
     #endif
     bri = 0;
     stateUpdated(CALL_MODE_NOTIFICATION);
