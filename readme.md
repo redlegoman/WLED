@@ -1,3 +1,16 @@
+<p>
+THIS BRANCH IS FORKED FROM tag v0.15.3
+
+
+git checkout tags/v0.15.3 -b usermod
+
+to add usermod stairway_wipe_basic for an esp32 (one of the WLED controllers from eBay)
+
+
+</p>
+
+
+
 <p align="center">
   <img src="/images/wled_logo_akemi.png">
   <a href="https://github.com/Aircoookie/WLED/releases"><img src="https://img.shields.io/github/release/Aircoookie/WLED.svg?style=flat-square"></a>
