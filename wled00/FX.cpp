@@ -6003,6 +6003,9 @@ uint16_t mode_2Dfloatingblobs(void) {
   const int cols = SEGMENT.virtualWidth();
   const int rows = SEGMENT.virtualHeight();
 
+  // ADJUST THIS: Lower is slower. 0.1f is roughly 10x slower than original.
+  float speed_mult = 0.15f; 
+
   typedef struct Blob {
     float x[MAX_BLOBS], y[MAX_BLOBS];
     float sX[MAX_BLOBS], sY[MAX_BLOBS]; // speed
@@ -6022,8 +6025,11 @@ uint16_t mode_2Dfloatingblobs(void) {
     //SEGMENT.fill(BLACK);
     for (size_t i = 0; i < MAX_BLOBS; i++) {
       blob->r[i]  = random8(1, cols>8 ? (cols/4) : 2);
-      blob->sX[i] = (float) random8(3, cols) / (float)(256 - SEGMENT.speed); // speed x
-      blob->sY[i] = (float) random8(3, rows) / (float)(256 - SEGMENT.speed); // speed y
+//      blob->sX[i] = (float) random8(3, cols) / (float)(256 - SEGMENT.speed); // speed x
+//      blob->sY[i] = (float) random8(3, rows) / (float)(256 - SEGMENT.speed); // speed y
+      blob->sX[i] = (float) random8(3, cols) * speed_mult / (float)(256 - SEGMENT.speed); 
+      blob->sY[i] = (float) random8(3, rows) * speed_mult / (float)(256 - SEGMENT.speed); 
+
       blob->x[i]  = random8(0, cols-1);
       blob->y[i]  = random8(0, rows-1);
       blob->color[i] = random8();
@@ -6065,19 +6071,27 @@ uint16_t mode_2Dfloatingblobs(void) {
     else                                     blob->y[i] += blob->sY[i];
     // bounce x
     if (blob->x[i] < 0.01f) {
-      blob->sX[i] = (float)random8(3, cols) / (256 - SEGMENT.speed);
+//      blob->sX[i] = (float)random8(1, cols) / (256 - SEGMENT.speed);
+      blob->sX[i] = (float)random8(1, cols) * speed_mult / (256 - SEGMENT.speed);
+
       blob->x[i]  = 0.01f;
     } else if (blob->x[i] > (float)cols - 1.01f) {
-      blob->sX[i] = (float)random8(3, cols) / (256 - SEGMENT.speed);
+//      blob->sX[i] = (float)random8(1, cols) / (256 - SEGMENT.speed);
+      blob->sX[i] = (float)random8(1, cols) * speed_mult / (256 - SEGMENT.speed);
+
       blob->sX[i] = -blob->sX[i];
       blob->x[i]  = (float)cols - 1.01f;
     }
     // bounce y
     if (blob->y[i] < 0.01f) {
-      blob->sY[i] = (float)random8(3, rows) / (256 - SEGMENT.speed);
+//      blob->sY[i] = (float)random8(1, rows) / (256 - SEGMENT.speed);
+      blob->sY[i] = (float)random8(1, rows) * speed_mult / (256 - SEGMENT.speed);
+
       blob->y[i]  = 0.01f;
     } else if (blob->y[i] > (float)rows - 1.01f) {
-      blob->sY[i] = (float)random8(3, rows) / (256 - SEGMENT.speed);
+//      blob->sY[i] = (float)random8(1, rows) / (256 - SEGMENT.speed);
+      blob->sY[i] = (float)random8(1, rows) * speed_mult / (256 - SEGMENT.speed);
+
       blob->sY[i] = -blob->sY[i];
       blob->y[i]  = (float)rows - 1.01f;
     }
@@ -6088,7 +6102,7 @@ uint16_t mode_2Dfloatingblobs(void) {
 
   return FRAMETIME;
 }
-static const char _data_FX_MODE_2DBLOBS[] PROGMEM = "Blobs@!,# blobs,Blur,Trail;!;!;2;c1=8";
+static const char _data_FX_MODE_2DBLOBS[] PROGMEM = "_A_Blobs@!,# blobs,Blur,Trail;!;!;2;c1=8";
 #undef MAX_BLOBS
 
 
